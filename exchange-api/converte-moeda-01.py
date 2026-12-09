@@ -51,19 +51,20 @@ def converter_moeda(
       dados = resposta.json() # parse a resposta JSON para um dicionário Python
       break # se a requisição for bem-sucedida, sai do loop
     except requests.RequestException as e: # captura qualquer exceção relacionada à requisição HTTP, como falha de conexão, timeout, etc.
-      ultimo_erro = e
-      continue
+      ultimo_erro = e # armazena o último erro ocorrido 
+      continue # continua para a próxima URL na lista, sem interromper o loop, caso haja mais URLs para tentar
 
-  if not dados:
-    raise ConnectionError(
+  if not dados: # se não foi possível obter os dados da cotação de nenhuma das URLs, levanta uma exceção de conexão
+    raise ConnectionError( # levanta uma exceção de conexão, indicando que não foi possível obter a cotação
         f"Não foi possível obter a cotação. Detalhe técnico: {ultimo_erro}"
     )
 
-  taxa = dados.get(origem, {}).get(destino)
-  if taxa is None:
+  taxa = dados.get(origem, {}).get(destino) # obtendo a taxa de câmbio da moeda de origem para a moeda de destino,
+                                             # se a taxa não for encontrada, retorna None
+  if taxa is None: # se a taxa de câmbio não for encontrada, levanta uma exceção de valor 
     raise ValueError(f"Cotação de '{origem}' para '{destino}' não encontrada.")
 
-  return valor * taxa
+  return valor * taxa # retorna o valor convertido para a moeda de destino, multiplicando o valor original pela taxa de câmbio obtida
 
 
 # --- Exemplos de uso ---
