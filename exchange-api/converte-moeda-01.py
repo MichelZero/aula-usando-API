@@ -68,6 +68,10 @@ def converter_moeda(
 
 
 # --- Exemplos de uso ---
+# vamos testar a função converter_moeda com alguns exemplos de uso, 
+# convertendo valores entre Dólar Americano (USD) e Real Brasileiro (BRL)
+# usaremos o if __name__ == "__main__": para garantir que o código de teste só será 
+# executado quando o script for executado diretamente, e não quando for importado como módulo em outro script.
 if __name__ == "__main__":
   try:
     dolares = 100.0
@@ -78,5 +82,6 @@ if __name__ == "__main__":
     valor_em_dolares = converter_moeda(valor_em_reais, "brl", "usd")
     print(f"R$ {valor_em_reais:.2f} equivalem a US$ {valor_em_dolares:.2f}")
 
-  except Exception as erro:
+  except Exception as erro: # captura qualquer exceção que ocorra durante a execução do código de teste,
+                          # como falha de conexão, taxa de câmbio não encontrada, etc.
     print(f"Erro: {erro}")
